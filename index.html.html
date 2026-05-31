@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>YumloMarket — Shop Everything</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<style>
+:root{
+  --orange:#FF6B2B;
+  --orange-light:#FF9A5C;
+  --orange-pale:#FFF0E8;
+  --orange-pale2:#FFD9C2;
+  --green:#22C55E;
+  --text:#1A1A1A;
+  --text2:#6B7280;
+  --border:#E5E7EB;
+  --bg:#F9FAFB;
+  --white:#ffffff;
+  --radius:14px;
+  --radius-sm:8px;
+  --shadow:0 2px 16px rgba(0,0,0,0.08);
+  --shadow-lg:0 8px 32px rgba(0,0,0,0.12);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+a{text-decoration:none;color:inherit;}
+button{cursor:pointer;font-family:'Nunito',sans-serif;}
+input,textarea,select{font-family:'Nunito',sans-serif;}
+
+/* PAGE SYSTEM */
+.page{display:none;}
+.page.active{display:block;}
+
+/* NAV */
+nav{background:var(--orange);padding:0 40px;height:64px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(255,107,43,0.3);}
+.nav-logo{font-family:'Fredoka One',cursive;font-size:26px;color:var(--white);cursor:pointer;white-space:nowrap;}
+.nav-logo span{color:var(--orange-pale2);}
+.nav-search{flex:1;max-width:500px;background:var(--white);border-radius:30px;height:40px;display:flex;align-items:center;padding:0 16px;gap:8px;}
+.nav-search i{color:#aaa;font-size:18px;}
+.nav-search input{border:none;outline:none;width:100%;font-size:14px;color:var(--text);background:transparent;}
+.nav-search input::placeholder{color:#aaa;}
+.nav-right{display:flex;align-items:center;gap:12px;margin-left:auto;}
+.nav-btn{background:rgba(255,255,255,0.2);color:var(--white);border:none;border-radius:20px;padding:8px 18px;font-size:14px;font-weight:700;transition:background 0.2s;}
+.nav-btn:hover{background:rgba(255,255,255,0.3);}
+.nav-btn.primary{background:var(--white);color:var(--orange);}
+.nav-btn.primary:hover{background:var(--orange-pale2);}
+.cart-btn{position:relative;background:rgba(255,255,255,0.2);color:var(--white);border:none;border-radius:20px;padding:8px 16px;font-size:20px;display:flex;align-items:center;gap:6px;font-weight:700;transition:background 0.2s;}
+.cart-btn:hover{background:rgba(255,255,255,0.3);}
+.cart-btn span{font-size:14px;}
+.cart-count{position:absolute;top:-4px;right:-4px;background:#FFD700;color:#1A1A1A;font-size:11px;font-weight:800;border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#FF6B2B 0%,#FF9A5C 60%,#FFD9C2 100%);padding:60px 40px;display:flex;align-items:center;justify-content:space-between;gap:40px;overflow:hidden;position:relative;}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:300px;height:300px;background:rgba(255,255,255,0.1);border-radius:50%;}
+.hero::after{content:'';position:absolute;bottom:-80px;left:30%;width:200px;height:200px;background:rgba(255,255,255,0.08);border-radius:50%;}
+.hero-text{position:relative;z-index:1;}
+.hero-text h1{font-family:'Fredoka One',cursive;font-size:52px;color:var(--white);line-height:1.1;margin-bottom:12px;}
+.hero-text p{font-size:18px;color:rgba(255,255,255,0.9);margin-bottom:28px;font-weight:500;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.hero-btn{padding:14px 28px;border-radius:30px;font-size:16px;font-weight:800;border:none;transition:all 0.2s;}
+.hero-btn.white{background:var(--white);color:var(--orange);}
+.hero-btn.white:hover{background:var(--orange-pale2);transform:translateY(-2px);}
+.hero-btn.outline{background:transparent;color:var(--white);border:2px solid rgba(255,255,255,0.6);}
+.hero-btn.outline:hover{background:rgba(255,255,255,0.15);transform:translateY(-2px);}
+.hero-emojis{font-size:80px;position:relative;z-index:1;display:flex;gap:16px;flex-wrap:wrap;}
+
+/* STATS BAR */
+.stats-bar{background:var(--white);padding:20px 40px;display:flex;gap:40px;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.stat{display:flex;align-items:center;gap:10px;}
+.stat-icon{width:40px;height:40px;background:var(--orange-pale);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.stat-text strong{display:block;font-size:18px;font-weight:800;color:var(--text);}
+.stat-text span{font-size:12px;color:var(--text2);}
+
+/* SECTIONS */
+.section{padding:40px 40px 20px;}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
+.section-head h2{font-family:'Fredoka One',cursive;font-size:26px;color:var(--text);}
+.see-all{color:var(--orange);font-weight:700;font-size:14px;cursor:pointer;background:none;border:none;}
+.see-all:hover{text-decoration:underline;}
+
+/* CATEGORIES */
+.cats{display:flex;gap:12px;flex-wrap:wrap;padding:0 40px 32px;}
+.cat{display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;min-width:80px;}
+.cat-icon{width:72px;height:72px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:30px;border:2px solid var(--border);background:var(--white);transition:all 0.2s;}
+.cat:hover .cat-icon,.cat.active .cat-icon{background:var(--orange-pale);border-color:var(--orange);transform:translateY(-3px);}
+.cat span{font-size:12px;font-weight:700;color:var(--text2);}
+
+/* SELLERS */
+.sellers-row{display:flex;gap:16px;flex-wrap:wrap;padding:0 40px 32px;}
+.seller-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all 0.2s;min-width:200px;}
+.seller-card:hover{box-shadow:var(--shadow);transform:translateY(-2px);border-color:var(--orange-pale2);}
+.seller-avatar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:var(--white);flex-shrink:0;}
+.seller-info strong{display:block;font-size:14px;font-weight:800;}
+.seller-info span{font-size:12px;color:var(--text2);}
+.seller-rating{font-size:12px;color:var(--orange);font-weight:700;margin-top:2px;}
+
+/* PRODUCTS GRID */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;padding:0 40px 40px;}
+.product-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:all 0.2s;}
+.product-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-4px);border-color:var(--orange-pale2);}
+.product-img{width:100%;height:160px;display:flex;align-items:center;justify-content:center;font-size:60px;background:var(--orange-pale);position:relative;}
+.product-badge{position:absolute;top:10px;left:10px;background:var(--orange);color:var(--white);font-size:11px;font-weight:800;padding:3px 10px;border-radius:20px;}
+.product-body{padding:14px;}
+.product-seller-name{font-size:11px;color:var(--orange);font-weight:700;margin-bottom:4px;}
+.product-name{font-size:14px;font-weight:800;color:var(--text);margin-bottom:4px;line-height:1.3;}
+.product-stars{font-size:12px;color:var(--orange);margin-bottom:8px;}
+.product-reviews{color:var(--text2);font-size:11px;}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;}
+.product-price{font-size:18px;font-weight:900;color:var(--orange);}
+.add-to-cart{background:var(--orange);color:var(--white);border:none;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;transition:all 0.2s;}
+.add-to-cart:hover{background:#e55a1e;transform:scale(1.05);}
+
+/* PROMO BANNER */
+.promo{background:linear-gradient(135deg,#1A1A2E,#16213E);margin:0 40px 40px;border-radius:var(--radius);padding:32px 40px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;}
+.promo-text h3{font-family:'Fredoka One',cursive;font-size:28px;color:var(--white);margin-bottom:6px;}
+.promo-text p{color:rgba(255,255,255,0.7);font-size:15px;}
+.promo-code{background:var(--orange);color:var(--white);padding:14px 28px;border-radius:var(--radius);text-align:center;}
+.promo-code span{display:block;font-size:11px;color:rgba(255,255,255,0.8);margin-bottom:4px;}
+.promo-code strong{font-family:'Fredoka One',cursive;font-size:28px;letter-spacing:3px;}
+
+/* FOOTER */
+footer{background:#1A1A2E;color:rgba(255,255,255,0.7);padding:40px;display:flex;gap:40px;flex-wrap:wrap;justify-content:space-between;}
+.footer-logo{font-family:'Fredoka One',cursive;font-size:24px;color:var(--white);margin-bottom:8px;}
+.footer-logo span{color:var(--orange-pale2);}
+.footer-col h4{color:var(--white);font-weight:800;margin-bottom:12px;font-size:14px;}
+.footer-col a{display:block;color:rgba(255,255,255,0.6);font-size:13px;margin-bottom:8px;cursor:pointer;}
+.footer-col a:hover{color:var(--orange-pale2);}
+.footer-bottom{background:#111827;padding:16px 40px;text-align:center;font-size:13px;color:rgba(255,255,255,0.4);}
+
+/* ===== PRODUCT PAGE ===== */
+.product-page-wrap{max-width:1100px;margin:40px auto;padding:0 40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+.product-gallery{background:var(--white);border-radius:var(--radius);border:1px solid var(--border);height:400px;display:flex;align-items:center;justify-content:center;font-size:120px;}
+.product-detail h1{font-family:'Fredoka One',cursive;font-size:32px;color:var(--text);margin-bottom:8px;}
+.product-detail .seller-link{color:var(--orange);font-weight:700;font-size:14px;cursor:pointer;margin-bottom:12px;display:block;}
+.product-detail .stars-row{display:flex;align-items:center;gap:8px;margin-bottom:16px;}
+.product-detail .stars-row .stars{font-size:18px;color:var(--orange);}
+.product-detail .stars-row span{font-size:14px;color:var(--text2);}
+.product-detail .big-price{font-size:36px;font-weight:900;color:var(--orange);margin-bottom:16px;}
+.product-detail .desc{font-size:15px;color:var(--text2);line-height:1.7;margin-bottom:24px;}
+.qty-row{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.qty-row label{font-weight:700;font-size:14px;}
+.qty-ctrl{display:flex;align-items:center;gap:0;border:2px solid var(--border);border-radius:10px;overflow:hidden;}
+.qty-ctrl button{background:var(--bg);border:none;width:36px;height:36px;font-size:18px;font-weight:700;color:var(--orange);transition:background 0.2s;}
+.qty-ctrl button:hover{background:var(--orange-pale);}
+.qty-ctrl span{width:40px;text-align:center;font-weight:800;font-size:16px;}
+.big-add-btn{width:100%;background:var(--orange);color:var(--white);border:none;border-radius:var(--radius);padding:16px;font-size:18px;font-weight:800;margin-bottom:12px;transition:all 0.2s;}
+.big-add-btn:hover{background:#e55a1e;transform:translateY(-2px);}
+.buy-now-btn{width:100%;background:var(--text);color:var(--white);border:none;border-radius:var(--radius);padding:16px;font-size:18px;font-weight:800;transition:all 0.2s;}
+.buy-now-btn:hover{background:#333;transform:translateY(-2px);}
+.product-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
+.tag{background:var(--orange-pale);color:var(--orange);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;}
+.reviews-section{grid-column:1/-1;background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:28px;}
+.reviews-section h3{font-family:'Fredoka One',cursive;font-size:22px;margin-bottom:20px;}
+.review{padding:16px 0;border-bottom:1px solid var(--border);}
+.review:last-child{border-bottom:none;}
+.review-top{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.reviewer-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--white);}
+.review-name{font-weight:700;font-size:14px;}
+.review-stars{font-size:13px;color:var(--orange);}
+.review-text{font-size:14px;color:var(--text2);line-height:1.6;}
+
+/* ===== SELLER SIGNUP ===== */
+.seller-page{max-width:700px;margin:40px auto;padding:0 40px 60px;}
+.seller-hero{background:linear-gradient(135deg,var(--orange),var(--orange-light));border-radius:var(--radius);padding:40px;text-align:center;margin-bottom:32px;}
+.seller-hero h1{font-family:'Fredoka One',cursive;font-size:36px;color:var(--white);margin-bottom:8px;}
+.seller-hero p{color:rgba(255,255,255,0.9);font-size:16px;}
+.seller-perks{display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap;}
+.perk{background:rgba(255,255,255,0.2);color:var(--white);padding:8px 16px;border-radius:20px;font-size:13px;font-weight:700;}
+.form-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:32px;margin-bottom:20px;}
+.form-card h3{font-family:'Fredoka One',cursive;font-size:20px;margin-bottom:20px;display:flex;align-items:center;gap:8px;}
+.form-group{margin-bottom:16px;}
+.form-group label{display:block;font-size:13px;font-weight:700;color:var(--text2);margin-bottom:6px;}
+.form-group input,.form-group textarea,.form-group select{width:100%;background:var(--bg);border:2px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;font-size:14px;color:var(--text);outline:none;transition:border-color 0.2s;}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--orange);}
+.form-group textarea{height:90px;resize:vertical;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.photo-drop{border:2px dashed var(--border);border-radius:var(--radius-sm);padding:32px;text-align:center;cursor:pointer;transition:all 0.2s;background:var(--bg);}
+.photo-drop:hover{border-color:var(--orange);background:var(--orange-pale);}
+.photo-drop i{font-size:36px;color:var(--orange);display:block;margin-bottom:8px;}
+.photo-drop p{font-size:14px;color:var(--text2);font-weight:600;}
+.photo-drop span{font-size:12px;color:#aaa;}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;}
+.cat-check{border:2px solid var(--border);border-radius:var(--radius-sm);padding:10px;text-align:center;cursor:pointer;transition:all 0.2s;font-size:13px;font-weight:700;color:var(--text2);}
+.cat-check.selected{background:var(--orange-pale);border-color:var(--orange);color:var(--orange);}
+.cat-check .cat-emoji{font-size:20px;display:block;margin-bottom:4px;}
+.submit-seller{width:100%;background:var(--orange);color:var(--white);border:none;border-radius:var(--radius);padding:18px;font-size:18px;font-weight:800;transition:all 0.2s;margin-top:8px;}
+.submit-seller:hover{background:#e55a1e;transform:translateY(-2px);}
+.terms-note{font-size:12px;color:var(--text2);text-align:center;margin-top:12px;}
+
+/* ===== CHECKOUT ===== */
+.checkout-wrap{max-width:1000px;margin:40px auto;padding:0 40px 60px;display:grid;grid-template-columns:1fr 380px;gap:32px;}
+.checkout-wrap h2{font-family:'Fredoka One',cursive;font-size:24px;margin-bottom:20px;}
+.checkout-section{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:16px;}
+.checkout-section h3{font-weight:800;font-size:16px;margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+.step-num{width:24px;height:24px;background:var(--orange);color:var(--white);border-radius:50%;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+.order-summary{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:24px;position:sticky;top:80px;height:fit-content;}
+.order-summary h3{font-family:'Fredoka One',cursive;font-size:20px;margin-bottom:16px;}
+.order-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);}
+.order-item:last-of-type{border-bottom:none;}
+.order-item-img{width:52px;height:52px;background:var(--orange-pale);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
+.order-item-info{flex:1;}
+.order-item-info strong{display:block;font-size:13px;font-weight:800;}
+.order-item-info span{font-size:12px;color:var(--text2);}
+.order-item-price{font-size:14px;font-weight:800;color:var(--orange);}
+.order-totals{margin-top:16px;border-top:1px solid var(--border);padding-top:16px;}
+.order-row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px;}
+.order-row.total{font-size:18px;font-weight:900;color:var(--orange);border-top:2px solid var(--border);padding-top:12px;margin-top:4px;}
+.promo-input{display:flex;gap:8px;margin-top:16px;}
+.promo-input input{flex:1;background:var(--bg);border:2px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;font-size:13px;outline:none;}
+.promo-input input:focus{border-color:var(--orange);}
+.promo-input button{background:var(--orange);color:var(--white);border:none;border-radius:var(--radius-sm);padding:10px 16px;font-size:13px;font-weight:700;}
+.pay-btn{width:100%;background:var(--orange);color:var(--white);border:none;border-radius:var(--radius);padding:16px;font-size:16px;font-weight:800;margin-top:16px;transition:all 0.2s;}
+.pay-btn:hover{background:#e55a1e;transform:translateY(-2px);}
+.secure-note{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:var(--text2);margin-top:10px;}
+.payment-icons{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
+.pay-icon{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:6px 12px;font-size:12px;font-weight:700;color:var(--text2);}
+
+/* SUCCESS */
+.success-page{text-align:center;padding:80px 40px;}
+.success-page .big-emoji{font-size:80px;display:block;margin-bottom:20px;}
+.success-page h2{font-family:'Fredoka One',cursive;font-size:36px;color:var(--green);margin-bottom:12px;}
+.success-page p{font-size:16px;color:var(--text2);margin-bottom:28px;}
+.success-page .order-num{background:var(--orange-pale);color:var(--orange);font-size:18px;font-weight:800;padding:12px 24px;border-radius:var(--radius);display:inline-block;margin-bottom:28px;}
+
+/* CART NOTIFICATION */
+.cart-notif{position:fixed;bottom:24px;right:24px;background:var(--text);color:var(--white);padding:14px 20px;border-radius:var(--radius);font-size:14px;font-weight:700;display:flex;align-items:center;gap:10px;z-index:999;transform:translateY(80px);opacity:0;transition:all 0.3s;}
+.cart-notif.show{transform:translateY(0);opacity:1;}
+
+/* BREADCRUMB */
+.breadcrumb{padding:16px 40px;font-size:13px;color:var(--text2);display:flex;align-items:center;gap:8px;}
+.breadcrumb a{color:var(--orange);cursor:pointer;font-weight:600;}
+.breadcrumb a:hover{text-decoration:underline;}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:0 16px;}
+  .hero{padding:32px 16px;flex-direction:column;text-align:center;}
+  .hero-text h1{font-size:32px;}
+  .hero-emojis{justify-content:center;}
+  .stats-bar,.section,.cats,.sellers-row,.products-grid{padding-left:16px;padding-right:16px;}
+  .promo{margin:0 16px 32px;}
+  footer{padding:32px 16px;}
+  .product-page-wrap{grid-template-columns:1fr;padding:0 16px;}
+  .checkout-wrap{grid-template-columns:1fr;padding:0 16px;}
+  .seller-page{padding:0 16px 40px;}
+  .form-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">Yumlo<span>Market</span></div>
+  <div class="nav-search">
+    <i class="ti ti-search"></i>
+    <input type="text" placeholder="Search for toys, squishies, food, clothes..."/>
+  </div>
+  <div class="nav-right">
+    <button class="nav-btn" onclick="showPage('seller')">🏪 Sell on Yumlo</button>
+    <button class="nav-btn primary">Sign in</button>
+    <button class="cart-btn" onclick="showPage('checkout')">
+      <i class="ti ti-shopping-cart"></i>
+      <span>Cart</span>
+      <div class="cart-count" id="cartCount">3</div>
+    </button>
+  </div>
+</nav>
+
+<!-- CART NOTIFICATION -->
+<div class="cart-notif" id="cartNotif">✅ Added to cart!</div>
+
+<!-- ==================== HOME PAGE ==================== -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Shop everything,<br/>from everyone</h1>
+      <p>Toys, squishies, food, clothes & more — all in one place</p>
+      <div class="hero-btns">
+        <button class="hero-btn white" onclick="document.getElementById('products-section').scrollIntoView({behavior:'smooth'})">🛍️ Start shopping</button>
+        <button class="hero-btn outline" onclick="showPage('seller')">🏪 Start selling — it's free!</button>
+      </div>
+    </div>
+    <div class="hero-emojis">🧸🩷🍎👟</div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-icon">🏪</div><div class="stat-text"><strong>12,400+</strong><span>Active sellers</span></div></div>
+    <div class="stat"><div class="stat-icon">📦</div><div class="stat-text"><strong>500,000+</strong><span>Products listed</span></div></div>
+    <div class="stat"><div class="stat-icon">🚚</div><div class="stat-text"><strong>Free shipping</strong><span>On orders over $35</span></div></div>
+    <div class="stat"><div class="stat-icon">⭐</div><div class="stat-text"><strong>4.8/5 rating</strong><span>From 80k+ reviews</span></div></div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <div class="section"><div class="section-head"><h2>Shop by category</h2><button class="see-all">See all categories</button></div></div>
+  <div class="cats">
+    <div class="cat active"><div class="cat-icon">🩷</div><span>Squishies</span></div>
+    <div class="cat"><div class="cat-icon">🧸</div><span>Toys</span></div>
+    <div class="cat"><div class="cat-icon">🍎</div><span>Food</span></div>
+    <div class="cat"><div class="cat-icon">👕</div><span>Clothes</span></div>
+    <div class="cat"><div class="cat-icon">👟</div><span>Shoes</span></div>
+    <div class="cat"><div class="cat-icon">💄</div><span>Beauty</span></div>
+    <div class="cat"><div class="cat-icon">📚</div><span>Books</span></div>
+    <div class="cat"><div class="cat-icon">🎮</div><span>Gaming</span></div>
+    <div class="cat"><div class="cat-icon">🏠</div><span>Home</span></div>
+    <div class="cat"><div class="cat-icon">🍼</div><span>Baby</span></div>
+    <div class="cat"><div class="cat-icon">🐾</div><span>Pets</span></div>
+    <div class="cat"><div class="cat-icon">🎨</div><span>Crafts</span></div>
+  </div>
+
+  <!-- TOP SELLERS -->
+  <div class="section"><div class="section-head"><h2>Top sellers</h2><button class="see-all">See all sellers</button></div></div>
+  <div class="sellers-row">
+    <div class="seller-card"><div class="seller-avatar" style="background:#FF6B2B;">SJ</div><div class="seller-info"><strong>SquishjoyShop</strong><span>342 products</span><div class="seller-rating">⭐ 4.9 · 2.1k reviews</div></div></div>
+    <div class="seller-card"><div class="seller-avatar" style="background:#3B82F6;">TT</div><div class="seller-info"><strong>ToyTrove</strong><span>189 products</span><div class="seller-rating">⭐ 4.8 · 1.4k reviews</div></div></div>
+    <div class="seller-card"><div class="seller-avatar" style="background:#10B981;">FH</div><div class="seller-info"><strong>FreshHarvest</strong><span>94 products</span><div class="seller-rating">⭐ 4.7 · 980 reviews</div></div></div>
+    <div class="seller-card"><div class="seller-avatar" style="background:#8B5CF6;">KK</div><div class="seller-info"><strong>KickzByKai</strong><span>67 products</span><div class="seller-rating">⭐ 4.9 · 540 reviews</div></div></div>
+    <div class="seller-card"><div class="seller-avatar" style="background:#EC4899;">GL</div><div class="seller-info"><strong>GlowLabBeauty</strong><span>210 products</span><div class="seller-rating">⭐ 4.8 · 1.8k reviews</div></div></div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div class="section" id="products-section"><div class="section-head"><h2>Popular right now 🔥</h2><button class="see-all">See all</button></div></div>
+  <div class="products-grid">
+    <div class="product-card" onclick="showProductPage('🩷','Strawberry Squishy','SquishjoyShop','$7.99','A super soft and slow-rising strawberry squishy. Perfect for stress relief or just squishing for fun! Comes in a cute gift box.','★★★★★','(842 reviews)')">
+      <div class="product-img">🩷<div class="product-badge">Bestseller</div></div>
+      <div class="product-body"><div class="product-seller-name">SquishjoyShop</div><div class="product-name">Strawberry Squishy</div><div class="product-stars">★★★★★ <span class="product-reviews">(842)</span></div><div class="product-bottom"><span class="product-price">$7.99</span><button class="add-to-cart" onclick="event.stopPropagation();addToCart()">Add +</button></div></div>
+    </div>
+    <div class="product-card" onclick="showProductPage('🧸','Fluffy Bear Plush','ToyTrove','$14.99','The softest, most huggable bear plush you\'ll ever find. 12 inches tall, made from premium faux fur. Kids and adults love it!','★★★★★','(631 reviews)')">
+      <div class="product-img">🧸<div class="product-badge">New</div></div>
+      <div class="product-body"><div class="product-seller-name">ToyTrove</div><div class="product-name">Fluffy Bear Plush</div><div class="product-stars">★★★★★ <span class="product-reviews">(631)</span></div><div class="product-bottom"><span class="product-price">$14.99</span><button class="add-to-cart" onclick="event.stopPropagation();addToCart()">Add +</button></div></div>
+    </div>
+    <div class="product-card" onclick="showProductPage('🍎','Organic Apple Pack','FreshHarvest','$3.49','Fresh, crisp organic apples straight from local farms. Pack of 6. Great for snacking, baking, or lunchboxes.','★★★★☆','(289 reviews)')">
+      <div class="product-img">🍎</div>
+      <div class="product-body"><div class="product-seller-name">FreshHarvest</div><div class="product-name">Organic Apple Pack</div><div class="product-stars">★★★★☆ <span class="product-reviews">(289)</span></div><div class="product-bottom"><span class="product-price">$3.49</span><button class="add-to-cart" onclick="event.stopPropagation();addToCart()">Add +</button></div></div>
+    </div>
+    <div class="product-card" onclick="showProductPage('👟','Kids Sneakers','KickzByKai','$24.99','Lightweight, durable, and super stylish kids sneakers. Available in sizes 1-6. Machine washable!','★★★★★','(415 reviews)')">
+      <div class="product-img">👟<div class="product-badge">Sale</div></div>
+      <div class="product-body"><div class="product-seller-name">KickzByKai</div><div class="product-name">Kids Sneakers</div><div class="product-stars">★★★★★ <span class="product-reviews">(415)</span></div><div class="product-bottom"><span class="product-price">$24.99</span><button class="add-to-cart" onclick="event.stopPropagation();addToCart()">Add +</button></div></div>
+    </div>
+    <div class="product-card" onclick="showProductPage('🌈','Rainbow Squishy Set','SquishjoyShop','$19.99','A set of 6 rainbow-themed squishies in different shapes and sizes. Includes unicorn, star, cloud, and more!','★★★★★','(1.2k reviews)')">
+      <div class="product-img">🌈<div class="product-badge">Bestseller</div></div>
+      <div class="product-body"><div class="product-seller-name">SquishjoyShop</div><div class="product-name">Rainbow Squishy Set</div><div class="product-stars">★★★★★ <span class="product-reviews">(1.2k)</span></div><div class="product-bottom"><span class="product-price">$19.99</span><button class="add-to-cart" onclick="event.stopPropagation();addToCart()">Add +</button></div></div>
+    </div>
+    <div class="product-card" onclick="showProductPage('💄','Glow Lip Set','GlowLabBeauty','$12.99','A set of 4 glossy, nourishing lip colors. Long-lasting formula, cruelty-free and vegan.','★★★★★','(763 reviews)')">
+      <div class="product-img">💄</div>
+      <div class="product-body"><div class="product-seller-name">GlowLabBeauty</div><div class="product-name">Glow Lip Set</div><div class="product-stars">★★★★★ <span class="product-reviews">(763)</span></div><div class="product-bottom"><span class="product-price">$12.99</span><button class="add-to-cart" onclick="event.stopPropagation();addToCart()">Add +</button></div></div>
+    </div>
+    <div class="product-card" onclick="showProductPage('🎮','Mini Handheld Game','ToyTrove','$29.99','Classic retro handheld gaming device with 200 built-in games. Hours of fun for all ages!','★★★★☆','(340 reviews)')">
+      <div class="product-img">🎮</div>
+      <div class="product-body"><div class="product-seller-name">ToyTrove</div><div class="product-name">Mini Handheld Game</div><div class="product-stars">★★★★☆ <span class="product-reviews">(340)</span></div><div class="product-bottom"><span class="product-price">$29.99</span><button class="add-to-cart" onclick="event.stopPropagation();addToCart()">Add +</button></div></div>
+    </div>
+    <div class="product-card" onclick="showProductPage('🍫','Snack Box Variety','FreshHarvest','$22.99','30-piece variety snack box with chips, chocolates, gummies, and more. Great for sharing or gifting!','★★★★★','(528 reviews)')">
+      <div class="product-img">🍫<div class="product-badge">New</div></div>
+      <div class="product-body"><div class="product-seller-name">FreshHarvest</div><div class="product-name">Snack Box Variety</div><div class="product-stars">★★★★★ <span class="product-reviews">(528)</span></div><div class="product-bottom"><span class="product-price">$22.99</span><button class="add-to-cart" onclick="event.stopPropagation();addToCart()">Add +</button></div></div>
+    </div>
+  </div>
+
+  <!-- PROMO BANNER -->
+  <div class="promo">
+    <div class="promo-text">
+      <h3>🎉 First order? Save 20%!</h3>
+      <p>Use code below at checkout. Limited time only!</p>
+    </div>
+    <div class="promo-code">
+      <span>Your discount code</span>
+      <strong>YUMLO20</strong>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div><div class="footer-logo">Yumlo<span>Market</span></div><p style="font-size:13px;max-width:200px;">The marketplace for everything — shop and sell with ease.</p></div>
+    <div class="footer-col"><h4>Shop</h4><a>Toys & Squishies</a><a>Food & Grocery</a><a>Clothes & Shoes</a><a>Beauty</a><a>All categories</a></div>
+    <div class="footer-col"><h4>Sell</h4><a onclick="showPage('seller')">Start selling</a><a>Seller dashboard</a><a>Seller guidelines</a><a>Payouts</a></div>
+    <div class="footer-col"><h4>Help</h4><a>Contact us</a><a>Returns & refunds</a><a>Track your order</a><a>FAQs</a></div>
+  </footer>
+  <div class="footer-bottom">© 2025 YumloMarket · All rights reserved · Made with 🧡</div>
+</div>
+
+<!-- ==================== PRODUCT PAGE ==================== -->
+<div class="page" id="page-product">
+  <div class="breadcrumb"><a onclick="showPage('home')">Home</a> › <a onclick="showPage('home')">Products</a> › <span id="bp-name">Product</span></div>
+  <div class="product-page-wrap">
+    <div class="product-gallery" id="prod-img">🩷</div>
+    <div class="product-detail">
+      <h1 id="prod-name">Strawberry Squishy</h1>
+      <a class="seller-link" id="prod-seller">By SquishjoyShop ›</a>
+      <div class="stars-row"><span class="stars" id="prod-stars">★★★★★</span><span id="prod-reviews">(842 reviews)</span></div>
+      <div class="big-price" id="prod-price">$7.99</div>
+      <p class="desc" id="prod-desc">A super soft and slow-rising strawberry squishy.</p>
+      <div class="qty-row">
+        <label>Quantity:</label>
+        <div class="qty-ctrl">
+          <button onclick="changeQty(-1)">−</button>
+          <span id="qty">1</span>
+          <button onclick="changeQty(1)">+</button>
+        </div>
+      </div>
+      <button class="big-add-btn" onclick="addToCart();showPage('home')">🛒 Add to cart</button>
+      <button class="buy-now-btn" onclick="addToCart();showPage('checkout')">⚡ Buy now</button>
+      <div class="product-tags">
+        <span class="tag">Free returns</span>
+        <span class="tag">Ships in 1-3 days</span>
+        <span class="tag">Verified seller</span>
+      </div>
+    </div>
+    <div class="reviews-section">
+      <h3>Customer Reviews</h3>
+      <div class="review"><div class="review-top"><div class="reviewer-avatar" style="background:#FF6B2B;">JL</div><div><div class="review-name">Jess L.</div><div class="review-stars">★★★★★</div></div></div><div class="review-text">Absolutely love this! So soft and squishy. My kids went crazy for it and I ended up ordering 3 more. Shipping was super fast too!</div></div>
+      <div class="review"><div class="review-top"><div class="reviewer-avatar" style="background:#3B82F6;">MK</div><div><div class="review-name">Mike K.</div><div class="review-stars">★★★★★</div></div></div><div class="review-text">Great quality, exactly as described. Came well packaged and arrived quickly. Will definitely be buying from this seller again!</div></div>
+      <div class="review"><div class="review-top"><div class="reviewer-avatar" style="background:#10B981;">SR</div><div><div class="review-name">Sara R.</div><div class="review-stars">★★★★☆</div></div></div><div class="review-text">Really cute product! Took a few extra days to arrive but the seller was super communicative. Highly recommend!</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SELLER SIGNUP ==================== -->
+<div class="page" id="page-seller">
+  <div class="seller-page">
+    <div class="seller-hero">
+      <h1>🏪 Sell on YumloMarket</h1>
+      <p>Anyone can sign up and start selling today — it's completely free to list!</p>
+      <div class="seller-perks">
+        <span class="perk">✅ Free to list</span>
+        <span class="perk">💰 Fast payouts</span>
+        <span class="perk">📦 You ship it</span>
+        <span class="perk">⭐ Build your brand</span>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h3><span style="font-size:22px;">👤</span> Your account</h3>
+      <div class="form-row">
+        <div class="form-group"><label>First name</label><input type="text" placeholder="e.g. Jamie"/></div>
+        <div class="form-group"><label>Last name</label><input type="text" placeholder="e.g. Smith"/></div>
+      </div>
+      <div class="form-group"><label>Email address</label><input type="email" placeholder="you@email.com"/></div>
+      <div class="form-group"><label>Password</label><input type="password" placeholder="Create a strong password"/></div>
+    </div>
+
+    <div class="form-card">
+      <h3><span style="font-size:22px;">🏪</span> Your shop</h3>
+      <div class="form-group"><label>Shop name</label><input type="text" placeholder="e.g. SquishjoyShop"/></div>
+      <div class="form-group"><label>Shop description</label><textarea placeholder="Tell buyers what you sell and what makes your shop special..."></textarea></div>
+      <div class="form-group">
+        <label>Shop logo / profile photo</label>
+        <div class="photo-drop">
+          <i class="ti ti-camera-plus"></i>
+          <p>Click to upload your shop photo</p>
+          <span>JPG, PNG or GIF · Max 5MB</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h3><span style="font-size:22px;">📦</span> What will you sell?</h3>
+      <div class="cat-grid" id="catGrid">
+        <div class="cat-check selected" onclick="toggleCat(this)"><span class="cat-emoji">🩷</span>Squishies</div>
+        <div class="cat-check" onclick="toggleCat(this)"><span class="cat-emoji">🧸</span>Toys</div>
+        <div class="cat-check" onclick="toggleCat(this)"><span class="cat-emoji">🍎</span>Food</div>
+        <div class="cat-check" onclick="toggleCat(this)"><span class="cat-emoji">👕</span>Clothes</div>
+        <div class="cat-check" onclick="toggleCat(this)"><span class="cat-emoji">👟</span>Shoes</div>
+        <div class="cat-check" onclick="toggleCat(this)"><span class="cat-emoji">💄</span>Beauty</div>
+        <div class="cat-check" onclick="toggleCat(this)"><span class="cat-emoji">📚</span>Books</div>
+        <div class="cat-check" onclick="toggleCat(this)"><span class="cat-emoji">🎮</span>Gaming</div>
+        <div class="cat-check" onclick="toggleCat(this)"><span class="cat-emoji">🏠</span>Home</div>
+        <div class="cat-check" onclick="toggleCat(this)"><span class="cat-emoji">🍼</span>Baby</div>
+        <div class="cat-check" onclick="toggleCat(this)"><span class="cat-emoji">🐾</span>Pets</div>
+        <div class="cat-check" onclick="toggleCat(this)"><span class="cat-emoji">🎨</span>Crafts</div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h3><span style="font-size:22px;">💰</span> Get paid</h3>
+      <div class="form-group"><label>PayPal email or bank account</label><input type="text" placeholder="Where should we send your money?"/></div>
+      <div class="form-row">
+        <div class="form-group"><label>Country</label><select><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Australia</option><option>Other</option></select></div>
+        <div class="form-group"><label>Currency</label><select><option>USD $</option><option>GBP £</option><option>CAD $</option><option>AUD $</option></select></div>
+      </div>
+    </div>
+
+    <button class="submit-seller" onclick="showPage('home')">🚀 Open my YumloMarket shop!</button>
+    <p class="terms-note">By signing up you agree to YumloMarket's seller terms. Listing is free — we only take a small % when you make a sale.</p>
+  </div>
+</div>
+
+<!-- ==================== CHECKOUT ==================== -->
+<div class="page" id="page-checkout">
+  <div style="padding:20px 40px 0;"><h2 style="font-family:'Fredoka One',cursive;font-size:28px;">🛒 Checkout</h2></div>
+  <div class="checkout-wrap">
+    <div>
+      <div class="checkout-section">
+        <h3><div class="step-num">1</div> Delivery address</h3>
+        <div class="form-row" style="margin-bottom:12px;">
+          <div class="form-group"><label>First name</label><input type="text" placeholder="Jamie"/></div>
+          <div class="form-group"><label>Last name</label><input type="text" placeholder="Smith"/></div>
+        </div>
+        <div class="form-group"><label>Street address</label><input type="text" placeholder="123 Main Street"/></div>
+        <div class="form-row">
+          <div class="form-group"><label>City</label><input type="text" placeholder="New York"/></div>
+          <div class="form-group"><label>ZIP code</label><input type="text" placeholder="10001"/></div>
+        </div>
+        <div class="form-group"><label>State</label><select><option>New York</option><option>California</option><option>Texas</option><option>Florida</option><option>Other</option></select></div>
+      </div>
+
+      <div class="checkout-section">
+        <h3><div class="step-num">2</div> Delivery speed</h3>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <label style="display:flex;align-items:center;gap:12px;padding:12px;border:2px solid var(--orange);border-radius:var(--radius-sm);cursor:pointer;background:var(--orange-pale);">
+            <input type="radio" name="delivery" checked/> <div><strong>Standard (3-5 days)</strong><span style="display:block;font-size:12px;color:var(--text2);">Free on orders over $35</span></div><span style="margin-left:auto;color:var(--green);font-weight:700;">FREE</span>
+          </label>
+          <label style="display:flex;align-items:center;gap:12px;padding:12px;border:2px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;">
+            <input type="radio" name="delivery"/> <div><strong>Express (1-2 days)</strong><span style="display:block;font-size:12px;color:var(--text2);">Get it faster!</span></div><span style="margin-left:auto;font-weight:700;color:var(--orange);">$4.99</span>
+          </label>
+          <label style="display:flex;align-items:center;gap:12px;padding:12px;border:2px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;">
+            <input type="radio" name="delivery"/> <div><strong>Same day</strong><span style="display:block;font-size:12px;color:var(--text2);">Available in select cities</span></div><span style="margin-left:auto;font-weight:700;color:var(--orange);">$9.99</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="checkout-section">
+        <h3><div class="step-num">3</div> Payment</h3>
+        <div class="payment-icons">
+          <span class="pay-icon">💳 Credit card</span>
+          <span class="pay-icon">🅿️ PayPal</span>
+          <span class="pay-icon">🍎 Apple Pay</span>
+          <span class="pay-icon">🟢 Google Pay</span>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="form-group"><label>Card number</label><input type="text" placeholder="1234 5678 9012 3456"/></div>
+          <div class="form-row">
+            <div class="form-group"><label>Expiry date</label><input type="text" placeholder="MM / YY"/></div>
+            <div class="form-group"><label>CVV</label><input type="text" placeholder="123"/></div>
+          </div>
+          <div class="form-group"><label>Name on card</label><input type="text" placeholder="Jamie Smith"/></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ORDER SUMMARY -->
+    <div class="order-summary">
+      <h3>Order summary</h3>
+      <div class="order-item"><div class="order-item-img">🩷</div><div class="order-item-info"><strong>Strawberry Squishy</strong><span>SquishjoyShop · Qty: 1</span></div><div class="order-item-price">$7.99</div></div>
+      <div class="order-item"><div class="order-item-img">🧸</div><div class="order-item-info"><strong>Fluffy Bear Plush</strong><span>ToyTrove · Qty: 1</span></div><div class="order-item-price">$14.99</div></div>
+      <div class="order-item"><div class="order-item-img">🍎</div><div class="order-item-info"><strong>Organic Apple Pack</strong><span>FreshHarvest · Qty: 1</span></div><div class="order-item-price">$3.49</div></div>
+      <div class="order-totals">
+        <div class="order-row"><span>Subtotal</span><span>$26.47</span></div>
+        <div class="order-row"><span>Shipping</span><span style="color:var(--green);">FREE</span></div>
+        <div class="order-row"><span>Tax</span><span>$2.12</span></div>
+        <div class="order-row total"><span>Total</span><span>$28.59</span></div>
+      </div>
+      <div class="promo-input">
+        <input type="text" placeholder="Promo code (try YUMLO20)"/>
+        <button>Apply</button>
+      </div>
+      <button class="pay-btn" onclick="showPage('success')">🔒 Place order — $28.59</button>
+      <div class="secure-note"><i class="ti ti-lock" style="font-size:14px;"></i> Secure checkout · SSL encrypted</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SUCCESS PAGE ==================== -->
+<div class="page" id="page-success">
+  <div class="success-page">
+    <span class="big-emoji">🎉</span>
+    <h2>Order placed!</h2>
+    <p>Thank you for shopping on YumloMarket! Your order is on its way.</p>
+    <div class="order-num">Order #YM-2025-48291</div>
+    <br/>
+    <button class="hero-btn white" style="background:var(--orange);color:var(--white);padding:14px 32px;border-radius:30px;font-size:16px;font-weight:800;border:none;" onclick="showPage('home')">🛍️ Keep shopping</button>
+  </div>
+</div>
+
+<script>
+let cartCount = 3;
+
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showProductPage(img,name,seller,price,desc,stars,reviews){
+  document.getElementById('prod-img').textContent=img;
+  document.getElementById('prod-name').textContent=name;
+  document.getElementById('prod-seller').textContent='By '+seller+' ›';
+  document.getElementById('prod-price').textContent=price;
+  document.getElementById('prod-desc').textContent=desc;
+  document.getElementById('prod-stars').textContent=stars;
+  document.getElementById('prod-reviews').textContent=reviews;
+  document.getElementById('bp-name').textContent=name;
+  document.getElementById('qty').textContent='1';
+  showPage('product');
+}
+
+function changeQty(d){
+  const el=document.getElementById('qty');
+  const v=Math.max(1,parseInt(el.textContent)+d);
+  el.textContent=v;
+}
+
+function addToCart(){
+  cartCount++;
+  document.getElementById('cartCount').textContent=cartCount;
+  const n=document.getElementById('cartNotif');
+  n.classList.add('show');
+  setTimeout(()=>n.classList.remove('show'),2500);
+}
+
+function toggleCat(el){
+  el.classList.toggle('selected');
+}
+</script>
+</body>
+</html>
